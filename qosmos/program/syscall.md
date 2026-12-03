@@ -78,7 +78,7 @@ telnetでの接続が切れてもエラーにはせず，UARTで接続した端�
 telnetでの接続が切れても，エラーにはしない．接続が切れると，telnetで接続した端末へまだ送っていない出力と，以降の出力は失われる．  
 
 # プロセスの終了
-プロセスを終える機能は，プロセスを終える．Qosmosはプロセスへ戻らない．渡した値(アセンブリから呼ぶ場合は引数`a`．「アセンブリから呼ぶ場合」を参照)が，終了状態になる．終了状態の伝わり先は，[qosmos/program/executable.md](executable.md)の「終了状態」を参照．  
+プロセスを終える機能を呼ぶと，Qosmosはプロセスへ戻らない．渡した値(アセンブリから呼ぶ場合は引数`a`．「アセンブリから呼ぶ場合」を参照)が，終了状態になる．終了状態の伝わり先は，[qosmos/program/executable.md](executable.md)の「終了状態」を参照．  
 
 Pynesisでは，コンパイラが`main`の終了でこの機能を呼ぶ([pynesis/compiler/call.md](../../pynesis/compiler/call.md)の「実行ファイルのmain」を参照)．  
 
