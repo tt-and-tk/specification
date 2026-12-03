@@ -71,4 +71,4 @@ Qosmosから戻ると，Qosmosが書き込んだ戻り値を`syscall`の値と�
 
 ユーザーモードで実行すると例外になるため，実行ファイルでは使えない(コンパイルエラー)．  
 
-組み込み関数の代わりに，asm文([pynesis/language/asm.md](asm.md)を参照)の中にPyntaxisの`sysret`を書いてもよい．移る前にSP以外のレジスタも復元する場合は，復元した後にPynesisの文を挟めないため，asm文で書く([pynesis/language/hardware.md](hardware.md)の「SPへの書き込み」を参照)．Qosmosがプロセスへ入るときは，この書き方を使う([qosmos/kernel/switch.md](../../qosmos/kernel/switch.md)の「プロセスへ入る手順」を参照)．asm文に書いたPyntaxisの`sysret`は，実行ファイルに書いてもコンパイルエラーにならず，実行時に例外になる．  
+組み込み関数の代わりに，asm文([pynesis/language/asm.md](asm.md)を参照)の中にPyntaxisの`sysret`を書いてもよい．移る前にSP以外のレジスタも復元する場合は，復元した後にPynesisの文を挟めないため，asm文で書く([pynesis/language/hardware.md](hardware.md)の「SPへの書き込み」を参照)．Qosmosがプロセスへ入るときは，この書き方を使う([qosmos/kernel/exec.md](../../qosmos/kernel/exec.md)の「プロセスへ入る手順」を参照)．asm文に書いたPyntaxisの`sysret`は，実行ファイルに書いてもコンパイルエラーにならず，実行時に例外になる．  

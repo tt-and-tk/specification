@@ -83,7 +83,7 @@ telnetでの接続が切れても，エラーにはしない．接続が切れ�
 Pynesisでは，コンパイラが`main`の終了でこの機能を呼ぶ([pynesis/compiler/call.md](../../pynesis/compiler/call.md)の「実行ファイルのmain」を参照)．  
 
 # 実行ファイルを起動する
-`spawn(line, exit_status)`は，`/bin`の実行ファイルを子として起動し，子が終わるまで待つ．Qosmosが子を起動する仕組みは，[qosmos/kernel/exec.md](../kernel/exec.md)の「起動と終了の手順」を参照．  
+`spawn(line, exit_status)`は，`/bin`の実行ファイルを子として起動し，子が終わるまで待つ．Qosmosが子を起動する仕組みは，[qosmos/kernel/exec.md](../kernel/exec.md)の「プロセスが起動した場合」を参照．  
 
 `line`には，コマンド名と引数を半角空白で区切った1行(63文字以内)を渡す．Qosmosは，`line`を半角空白で区切るだけで，ほかの文字をすべてコマンド名か引数の一部とする．先頭のコマンド名と同じ名前の実行ファイルを`/bin`から探して起動し，区切ったコマンド名と引数を`argc`・`argv`として子へ渡す([qosmos/program/executable.md](executable.md)の「引数」を参照)．起動できるのは`/bin`の実行ファイルだけで，シェルの組み込みコマンドは起動できない．このため，組み込みコマンドと同じ名前のコマンド名も，`/bin`の実行ファイルを指す．実行ファイルの探し方と，起動できない場合は，[qosmos/program/executable.md](executable.md)の「置き場所と探し方」「実行できない場合」を参照．  
 
