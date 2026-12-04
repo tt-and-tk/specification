@@ -133,8 +133,8 @@ Qosmosは，プロセスを起動するときも，止めたプロセスを再�
 
 - FLG: どの命令も書き換えないため([qurge/cpu/register.md](../../qurge/cpu/register.md)の「フラグについて」を参照)  
 - UBASE・USIZE: プロセステーブルの領域から書き込めるため  
-- KENTRY・EENTRY・IENTRY: 起動の手順で書き込んだ後は，どのプロセスでも同じ値のため([qosmos/kernel/boot.md](boot.md)の「起動の手順」を参照)  
-- TINTERVAL: どのプロセスでも同じ値を，プロセスを動かす処理がプロセスを選ぶたびに書き直すため  
+- KENTRY・EENTRY・IENTRY・TINTERVAL: 起動の手順で書き込んだ後は，どのプロセスでも同じ値のため([qosmos/kernel/boot.md](boot.md)の「起動の手順」を参照)  
+- TCOUNT: プロセスを動かす処理が，プロセスを選ぶたびに0を書き込むため  
 
 ## 退避の手順
 システムコールハンドラと割り込みハンドラは，飛んできた直後に次の順に処理する．  
