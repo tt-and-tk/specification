@@ -29,7 +29,7 @@ Qosmosは，動いているプロセスが次の理由([qosmos/kernel/exec.md](e
 
 Qosmosは，起動の手順でタイマー割り込みを有効にする．割り込みが止めるのはプロセスだけで，Qosmosの処理は止めない([qurge/cpu/timer-interrupt.md](../../qurge/cpu/timer-interrupt.md)の「カーネルモードの間」を参照)．  
 
-プロセスを選ぶたびに，TCOUNTへ0を書き込み，タイマーを0から数え直す([qurge/cpu/timer-interrupt.md](../../qurge/cpu/timer-interrupt.md)の「タイマーの数え方と保留」を参照)．  
+プロセスを選ぶたびに，TCOUNTへ0を書き込み，タイマーを0から数え直す([qurge/cpu/timer-interrupt.md](../../qurge/cpu/timer-interrupt.md)の「タイマーの数え方・読み書き・保留」を参照)．  
 
 - 数え直す理由: タイマーは，Qosmosの処理の間も数え続ける．選ばれたプロセスに，10msを丸ごと使わせるためである  
 - システムコールから同じプロセスへ戻るときに数え直さない理由: 10msより短い間隔でシステムコールを呼び続けるプロセスも，10msで止めるためである  
