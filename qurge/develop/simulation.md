@@ -7,7 +7,7 @@ audience: Qurgeのソースを変更する人
 CPUと，UARTの橋渡し回路([qurge/boot.md](../boot.md)の「UARTの橋渡し回路」を参照)の動作は，合成せずにVivado付属のシミュレータで検証できる．  
 
 # 実行の仕方
-Vivadoのbinディレクトリ(`xvlog`・`xelab`・`xsim`)にPATHを通し，コマンドプロンプトから，検証する対象ごとのバッチファイルを実行する．  
+Vivadoのbinディレクトリ(`xvlog`・`xelab`・`xsim`)にPATHを通し，コマンドプロンプトから，検証する対象ごとのバッチファイルを実行する．他のプログラムから呼ぶ場合は，[qurge/develop/source.md](source.md)の「バッチファイルの実行」を参照．  
 
 | バッチファイル | 検証する対象 | 実物を使うもの | モデルに差し替えるもの |
 |:-|:-|:-|:-|
