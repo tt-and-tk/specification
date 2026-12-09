@@ -50,7 +50,7 @@ Storage is not available. Turn off the power and check the card.
 - ストレージの項目: Qosmosの名前の後に`Storage is not available. Turn off the power and check the card.`を出力する．このとき，ファイルを扱うコマンドと実行ファイルは使えない  
 - ネットワークの項目: Qosmosがネットワークの設定を自動でやり直す．やり直しが成功すれば，telnetで接続できるようになる([qosmos/kernel/console.md](../kernel/console.md)の「接続の待ち受け」を参照)  
 
-ストレージの項目の失敗への対処のうち，カードやSDカードのシールドに触れるものは，電源を切ってから行う．対処を終えたら，電源を入れて起動し直す([operation.md](../../operation.md)の「SDカードの差し替え」を参照)．  
+ストレージの項目の失敗への対処のうち，SDカードを抜き差しするものと，SDカードのシールドの配線を確かめるものは，電源を切ってから行う．対処を終えたら，電源を入れて起動し直す([operation.md](../../operation.md)の「SDカードの差し替え」を参照)．  
 
 ## SDカードの失敗
 | 表示 | 原因 | 対処 |
