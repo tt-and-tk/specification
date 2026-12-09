@@ -55,7 +55,7 @@ int main(void) {
 `src`の先頭から，ヌル終端の手前までの文字を`dst`へコピーし，最後にヌル終端を書き込む．コピーする文字数が`dst`の宣言サイズ-1に達した場合は，そこで打ち切ってヌル終端を書き込む．`src`の宣言サイズは打ち切りの判定に使わない．  
 
 # システムコールを呼ぶ組み込み関数
-`syscall(number, a, b, c, d)`は，Qosmosのシステムコールを番号で呼ぶ．実行ファイルからシステムコールを呼ぶには，ふだんはQosmosのライブラリ`lib/syscall.pn`の関数(`file_read`など)を使う．ライブラリの関数は，内部でこの組み込み関数を呼ぶ．ライブラリの使い方と，番号と機能の対応は，[qosmos/program/syscall.md](../../qosmos/program/syscall.md)を参照．番号は，ライブラリが取り込む`syscall_number.pn`に定数として定義されている．  
+`syscall(number, a, b, c, d)`は，Qosmosのシステムコールを番号で呼ぶ．プロセスからシステムコールを呼ぶには，ふだんはQosmosのライブラリ`lib/syscall.pn`の関数(`file_read`など)を使う．ライブラリの関数は，内部でこの組み込み関数を呼ぶ．ライブラリの使い方と，番号と機能の対応は，[qosmos/program/syscall.md](../../qosmos/program/syscall.md)を参照．番号は，ライブラリが取り込む`syscall_number.pn`に定数として定義されている．  
 
 Qosmosから戻ると，Qosmosが書き込んだ戻り値を`syscall`の値として，次の処理へ進む．  
 
