@@ -41,33 +41,35 @@ Qosmosは，電源を入れたとき(SRSTのボタンを押したときを含む
  \__\_\\___/|___/_| |_| |_|\___/|___/
 
    order out of chaos, on Qurge
-Storage is not available. Insert a card and run reboot.
+Storage is not available. Turn off the power and check the card.
 > 
 ```
 
 理由の後の`(0x??)`は，判定に使った機器の応答の値である．失敗した後の扱いは，項目ごとに次のとおりである．  
 
-- ストレージの項目: Qosmosの名前の後に`Storage is not available. Insert a card and run reboot.`を出力する．このとき，ファイルを扱うコマンドと実行ファイルは使えない  
+- ストレージの項目: Qosmosの名前の後に`Storage is not available. Turn off the power and check the card.`を出力する．このとき，ファイルを扱うコマンドと実行ファイルは使えない  
 - ネットワークの項目: Qosmosがネットワークの設定を自動でやり直す．やり直しが成功すれば，telnetで接続できるようになる([qosmos/kernel/console.md](../kernel/console.md)の「接続の待ち受け」を参照)  
+
+ストレージの項目の失敗への対処のうち，カードやSDカードのシールドに触れるものは，電源を切ってから行う．対処を終えたら，電源を入れて起動し直す([operation.md](../../operation.md)の「SDカードの差し替え」を参照)．  
 
 ## SDカードの失敗
 | 表示 | 原因 | 対処 |
 |:-|:-|:-|
-| `SD card: reset (CMD0): no response` | SDカードが差さっていない | SDカードを差して`reboot`する |
-| `SD card: reset (CMD0): busy`・`unexpected response` | カードがコマンドを受け付けない | カードを差し直して`reboot`する．直らなければ，シールドの配線を確かめる([board.md](../../board.md)の「SDカードのシールド」を参照) |
+| `SD card: reset (CMD0): no response` | SDカードが差さっていない | SDカードを差す |
+| `SD card: reset (CMD0): busy`・`unexpected response` | カードがコマンドを受け付けない | カードを差し直す．直らなければ，シールドの配線を確かめる([board.md](../../board.md)の「SDカードのシールド」を参照) |
 | `SD card: voltage check (CMD8): SD v1, unsupported` | 対応しない古い規格のカード(SD v1)である | SDHC/SDXCのカードに替える |
-| `SD card: voltage check (CMD8): no response`・`failed`・`check pattern mismatch` | 電圧の確認に応答しない．配線か電圧に問題がある | カードを差し直して`reboot`する．直らなければ，シールドの配線を確かめる |
-| `SD card: initialize (ACMD41): CMD55 rejected`・`failed`・`not ready` | カードの初期化が終わらない | カードを差し直して`reboot`する．直らなければ，別のカードを試す |
+| `SD card: voltage check (CMD8): no response`・`failed`・`check pattern mismatch` | 電圧の確認に応答しない．配線か電圧に問題がある | カードを差し直す．直らなければ，シールドの配線を確かめる |
+| `SD card: initialize (ACMD41): CMD55 rejected`・`failed`・`not ready` | カードの初期化が終わらない | カードを差し直す．直らなければ，別のカードを試す |
 | `SD card: card type (CMD58): SDSC, unsupported` | 容量2GB以下のカード(SDSC)である | SDHC/SDXCのカードに替える |
-| `SD card: card type (CMD58): failed` | カードの種別を読み出せない | カードを差し直して`reboot`する |
+| `SD card: card type (CMD58): failed` | カードの種別を読み出せない | カードを差し直す |
 
 扱えるカードは，[qosmos/user/file.md](file.md)の「扱えるカード」を参照．  
 
 ## ファイルシステムの失敗
 | 表示 | 原因 | 対処 |
 |:-|:-|:-|
-| `FAT32: mount: cannot read card` | カードから読み出せない | カードを差し直して`reboot`する |
-| `FAT32: mount: no FAT32 file system` | カードがFAT32でフォーマットされていないか，扱えない形式である(「扱えるカード」は[qosmos/user/file.md](file.md)を参照) | パソコンでFAT32にフォーマットし直してから`reboot`する |
+| `FAT32: mount: cannot read card` | カードから読み出せない | カードを差し直す |
+| `FAT32: mount: no FAT32 file system` | カードがFAT32でフォーマットされていないか，扱えない形式である(「扱えるカード」は[qosmos/user/file.md](file.md)を参照) | パソコンでFAT32にフォーマットし直す |
 
 ## Ethernetモジュールの失敗
 | 表示 | 原因 | 対処 |
