@@ -74,7 +74,7 @@ Storage is not available. Turn off the power and check the card.
 ## Ethernetモジュールの失敗
 | 表示 | 原因 | 対処 |
 |:-|:-|:-|
-| `Ethernet: reset: no response` | モジュールが応答しない．モジュールが接続されていない場合を含む | モジュールのシールドの接続を確かめる([board.md](../../board.md)の「Ethernetモジュールのシールド」を参照)．Qosmosがやり直すため，接続し直せば`reboot`しなくてもよい |
+| `Ethernet: reset: no response` | モジュールが応答しない．モジュールが接続されていない場合を含む | モジュールのシールドの接続を確かめる([board.md](../../board.md)の「Ethernetモジュールのシールド」を参照)．Qosmosがやり直すため，接続し直せばよい |
 | `Ethernet: reset: unexpected version` | 応答したモジュールがW5100Sではない | W5100Sを載せたモジュールを接続する |
 | `Ethernet: network settings: mismatch` | 書き込んだ設定を読み戻した値が異なる | Qosmosがやり直すのを待つ．直らなければ，シールドの配線を確かめる |
 
