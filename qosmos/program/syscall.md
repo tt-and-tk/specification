@@ -1,5 +1,5 @@
 ---
-description: 実行ファイルからQosmosの機能を呼ぶシステムコールの使い方
+description: プロセスからQosmosの機能を呼ぶシステムコールの使い方
 audience: Qosmosの実行ファイルを作る人
 ---
 
@@ -14,7 +14,7 @@ char buf[64];
 int main(void) {
     int n = file_read("memo.txt", buf, 64);   // ファイルを読み込む
     if (n < 0) {
-        console_print("cannot read\n");       // エラーの表示は実行ファイルが行う
+        console_print("cannot read\n");       // エラーの表示はプロセスが行う
         return 1;
     }
     console_write(buf, n);                    // 読み込んだ内容を出力する
