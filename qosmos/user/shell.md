@@ -76,7 +76,7 @@ hello
 
 - 起動時(`reboot`による起動のやり直しを含む)は，ルートディレクトリから始まる  
 - `cd`で変更し，`pwd`で確かめる([qosmos/user/command.md](command.md)の「cd」「pwd」を参照)．`cd`には，`.`・`..`も指定できる  
-- 名前を引数に取る組み込みコマンドは，カレントディレクトリの直下にあるファイル・ディレクトリを対象にする([qosmos/user/command.md](command.md)の「共通の規則」を参照)  
+- 名前を引数に取る組み込みコマンドが，ファイル・ディレクトリを探す場所になる(探す範囲は，[qosmos/user/command.md](command.md)の「共通の規則」を参照)  
 - 2つの端末([qosmos/user/console.md](console.md)を参照)で，同じカレントディレクトリを共有する．端末がtelnetで接続しても，カレントディレクトリは変わらない  
 - シェルが起動したプロセスは，起動された時点でシェルが持っていたカレントディレクトリから始まる．その後にシェルが`cd`でカレントディレクトリを変更しても，そのプロセスが扱うファイルは変わらない([qosmos/program/executable.md](../program/executable.md)の「カレントディレクトリ」を参照)  
 
