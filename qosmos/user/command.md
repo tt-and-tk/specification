@@ -196,7 +196,7 @@ rmdir <名前>
 - 該当するディレクトリが無い  
 - 名前がファイルを指す  
 - ディレクトリが空でない  
-- ディレクトリが，いずれかのプロセスのカレントディレクトリである([qosmos/user/shell.md](shell.md)の「カレントディレクトリ」を参照)．エラーメッセージは`rmdir: directory in use`になる  
+- ディレクトリが，いずれかのプロセスのカレントディレクトリである([qosmos/program/executable.md](../program/executable.md)の「カレントディレクトリ」を参照)．エラーメッセージは`rmdir: directory in use`になる  
 
 # cd
 ```
