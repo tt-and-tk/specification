@@ -40,8 +40,8 @@ Qosmosは，カーネルモードのスタックで機能を実行するため�
 
 プロセスが渡す次の値は，領域の大きさを超えるため，領域の外として扱う．  
 
-- `int`で渡した負の番地: 符号なしの値として，領域の大きさを超える  
-- `nullptr`: 値`0x80000000`([pynesis/language/pointer.md](../../pynesis/language/pointer.md)の「nullptrの値」を参照)が，領域の大きさを超える．このため，`nullptr`は無効な番地として扱われる  
+- `int`で渡した負の番地(符号なしの値として比べるため)  
+- `nullptr`(値が`0x80000000`のため．[pynesis/language/pointer.md](../../pynesis/language/pointer.md)の「nullptrの値」を参照)  
 
 # エラーの値への変換
 ファイルを扱う機能・`chdir`・`spawn`の失敗は，プロセスへ返すエラーの値([qosmos/program/syscall.md](../program/syscall.md)の「エラー」を参照)へ変換する．プロセスへは，ファイルシステムの内部の区別を見せず，プロセスが対処を変えうる種類だけに分けて返す．  
