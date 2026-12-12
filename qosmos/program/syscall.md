@@ -235,7 +235,7 @@ Qosmosは，読んだ位置を覚えない．呼ぶたびに，ディレクト�
 ディレクトリを作成する機能と，ファイル・ディレクトリを削除する機能は，エラー`-8`を返しても，作成・削除が済んでいることがある．次の場合があるためである．  
 
 - SDカードへの書き込みに失敗したが，実際には書けていた場合  
-- 削除で，エントリを消した後に，中身を置いたクラスタの解放に失敗した場合([qosmos/kernel/filesystem.md](../kernel/filesystem.md)の「書き換えの順序」を参照)  
+- 削除で，エントリを消した後，中身を置いたクラスタの解放に失敗した場合([qosmos/kernel/filesystem.md](../kernel/filesystem.md)の「書き換えの順序」を参照)  
 
 # アセンブリから呼ぶ場合
 Pyntaxisの`syscall`([pyntaxis/language/instruction.md](../../pyntaxis/language/instruction.md)の「動作状態を切り替える命令」を参照)を実行する前に，SPが指す番地から次の6つの値を4バイトずつ順に並べておく．番地は，領域の中の番地([qosmos/kernel/memory.md](../kernel/memory.md)の「プロセスの領域」を参照)を整数として渡す．  
