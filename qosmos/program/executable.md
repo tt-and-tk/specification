@@ -12,8 +12,8 @@ SDカードの`/bin`に置いた実行ファイルは，その名前をシェル
 
 int main(int argc, char **argv) {
     for (int i = 0; i < argc; i++) {
-        console_print(argv[i]);      // コンソールへ出力する
-        console_print("\n");
+        print(argv[i]);              // コンソールへ出力する
+        print("\n");
     }
     return 0;                        // 0を終了状態として返す
 }

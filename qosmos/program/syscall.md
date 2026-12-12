@@ -12,28 +12,28 @@ audience: Qosmosの実行ファイルを作る人
 char buf[64];
 
 int main(void) {
-    int n = file_read("memo.txt", buf, 64);   // ファイルを読み込む
+    int n = fread("memo.txt", buf, 64);   // ファイルを読み込む
     if (n < 0) {
-        console_print("cannot read\n");       // エラーの表示はプロセスが行う
+        print("cannot read\n");           // エラーの表示はプロセスが行う
         return 1;
     }
-    console_write(buf, n);                    // 読み込んだ内容を出力する
+    write(buf, n);                        // 読み込んだ内容を出力する
     return 0;
 }
 ```
 
 | 番号 | 機能 | ライブラリの関数 | 成功したときの戻り値 |
 |:-|:-|:-|:-|
-| 0 | ファイルの大きさを調べる | `file_size(name)` | ファイルのバイト数 |
-| 1 | ファイルの内容を丸ごと読み込む | `file_read(name, buf, size)` | 読み込んだバイト数 |
-| 2 | ファイルの内容を丸ごと書き込む | `file_write(name, data, length)` | `0` |
-| 3 | コンソールから1行を受け取る | `console_read(buf, size)` | 格納した文字数 |
-| 4 | コンソールへ出力する | `console_write(data, length)` | `0` |
+| 0 | ファイルの大きさを調べる | `filesize(name)` | ファイルのバイト数 |
+| 1 | ファイルの内容を丸ごと読み込む | `fread(name, buf, size)` | 読み込んだバイト数 |
+| 2 | ファイルの内容を丸ごと書き込む | `fwrite(name, data, length)` | `0` |
+| 3 | コンソールから1行を受け取る | `read(buf, size)` | 格納した文字数 |
+| 4 | コンソールへ出力する | `write(data, length)` | `0` |
 | 5 | プロセスを終える | なし(Pynesisでは`main`の終了で呼ばれる) | 戻らない |
 | 6 | 実行ファイルを起動する | `spawn(line, exit_status, exception_cause)` | 子の終わり方(「実行ファイルを起動する」の「結果」を参照) |
 | 7 | カレントディレクトリを変更する | `chdir(name)` | `0` |
 | 8 | カレントディレクトリの絶対パスを得る | `getcwd(buf, size)` | 格納した文字数 |
-| 9 | カレントディレクトリの中身を1件ずつ読む | `dir_read(index, buf, size)` | 読んだものの種類(「カレントディレクトリの中身を1件ずつ読む」を参照) |
+| 9 | カレントディレクトリの中身を1件ずつ読む | `readdir(index, buf, size)` | 読んだものの種類(「カレントディレクトリの中身を1件ずつ読む」を参照) |
 | 10 | ディレクトリを作成する | `mkdir(name)` | `0` |
 | 11 | ディレクトリを削除する | `rmdir(name)` | `0` |
 | 12 | ファイルを削除する | `unlink(name)` | `0` |
@@ -52,7 +52,7 @@ Qosmosは，システムコールのエラーを表示しない．エラーを�
 機能の番号・エラーの値など，システムコールの取り決めの値は，ライブラリが取り込む`syscall_number.pn`に定数として定義されている．番号を指定して機能を呼ぶ場合は，組み込み関数`syscall`を使う([pynesis/language/builtin.md](../../pynesis/language/builtin.md)の「システムコールを呼ぶ組み込み関数」を参照)．  
 
 ## ライブラリのほかの関数
-`console_print(text)`は，ヌル終端の文字列をコンソールへ出力する．文字数は関数の中で数えるため，渡さなくてよい．  
+`print(text)`は，ヌル終端の文字列をコンソールへ出力する．文字数は関数の中で数えるため，渡さなくてよい．  
 
 ## 機能に渡す名前
 ファイル・ディレクトリの名前を受け取る機能は，名前を呼んだプロセスのカレントディレクトリの直下のものとして扱い，パスは指定できない([qosmos/program/executable.md](executable.md)の「カレントディレクトリ」を参照)．名前は，ファイル・ディレクトリとも同じ規則に従う([qosmos/user/file.md](../user/file.md)の「名前の規則」を参照)．  
@@ -67,20 +67,20 @@ Qosmosは，システムコールのエラーを表示しない．エラーを�
 大きな読み込み先・格納先は，グローバル変数に置く．スタックに置くと，スタックを使い切るおそれがあるためである．  
 
 # ファイルの大きさを調べる
-`file_size(name)`は，ファイル`name`のバイト数を返す．  
+`filesize(name)`は，ファイル`name`のバイト数を返す．  
 
 # ファイルの内容を丸ごと読み込む
-`file_read(name, buf, size)`は，ファイル`name`の内容を，`size`バイトの読み込み先`buf`へ書き写し，読み込んだバイト数を返す．内容をそのまま書き写し，ヌル終端は付けない．  
+`fread(name, buf, size)`は，ファイル`name`の内容を，`size`バイトの読み込み先`buf`へ書き写し，読み込んだバイト数を返す．内容をそのまま書き写し，ヌル終端は付けない．  
 
-内容が読み込み先より大きい場合は，読み込み先へ何も書き込まずにエラーを返す．ファイルの大きさは，必要なら`file_size`で調べてから読み込む．読み出しの途中で失敗した場合は，読み込み先に書き写した内容が途中のまま残る．  
+内容が読み込み先より大きい場合は，読み込み先へ何も書き込まずにエラーを返す．ファイルの大きさは，必要なら`filesize`で調べてから読み込む．読み出しの途中で失敗した場合は，読み込み先に書き写した内容が途中のまま残る．  
 
 # ファイルの内容を丸ごと書き込む
-`file_write(name, data, length)`は，ファイル`name`の内容を，`data`から`length`バイトで丸ごと置き換える．ファイルが無ければ作成する．  
+`fwrite(name, data, length)`は，ファイル`name`の内容を，`data`から`length`バイトで丸ごと置き換える．ファイルが無ければ作成する．  
 
 失敗した場合に残る内容を含め，`write`コマンドと同じ動作になる([qosmos/user/command.md](../user/command.md)の「write」を参照)．元の内容が占めている領域は新しい内容の書き込みに使えないため，空きが足りなければ，同じ大きさや小さい内容への書き換えでもエラーになる．  
 
 # コンソールから1行を受け取る
-`console_read(buf, size)`は，コンソールから改行までの1行を受け取り，`size`バイトの格納先`buf`へ格納する．格納した文字数を返す．改行を除き，ヌル終端を付けて格納する．格納できる文字数は，`size`-1と63文字の小さい方で，それを超えた分は捨てる．シェルと同じく，エコーと1行の編集を行う([qosmos/user/console.md](../user/console.md)の「1行の入力」を参照)．Qosmosが1行を受け取る仕組みは，[qosmos/kernel/exec.md](../kernel/exec.md)の「1行の入力」を参照．  
+`read(buf, size)`は，コンソールから改行までの1行を受け取り，`size`バイトの格納先`buf`へ格納する．格納した文字数を返す．改行を除き，ヌル終端を付けて格納する．格納できる文字数は，`size`-1と63文字の小さい方で，それを超えた分は捨てる．シェルと同じく，エコーと1行の編集を行う([qosmos/user/console.md](../user/console.md)の「1行の入力」を参照)．Qosmosが1行を受け取る仕組みは，[qosmos/kernel/exec.md](../kernel/exec.md)の「1行の入力」を参照．  
 
 呼んだプロセスがフォアグラウンドのプロセスかバックグラウンドのプロセスか([terms.md](../../terms.md)の「フォアグラウンドのプロセスとバックグラウンドのプロセス」を参照)によって，次のように異なる．  
 
@@ -88,7 +88,7 @@ Qosmosは，システムコールのエラーを表示しない．エラーを�
 - バックグラウンドのプロセス: 1行を受け取らずに一時停止中になり，この機能から戻らない．Qosmosは，`<コマンド名>: stopped`の1行を出力する．一時停止中のプロセスは，シェルの`fg`で再開できる．再開すると，フォアグラウンドのプロセスと同じく1行を受け取ってこの機能から戻る．シェルの`kill`で終わらせることもできる([qosmos/user/command.md](../user/command.md)の「fg」「kill」を参照)  
 
 # コンソールへ出力する
-`console_write(data, length)`は，`data`から`length`バイトをコンソールへ出力する．シェルの出力と同じく変換する([qosmos/user/console.md](../user/console.md)の「出力の変換」を参照)．呼び出すたびに，ためた出力をtelnetで接続した端末へ送る．  
+`write(data, length)`は，`data`から`length`バイトをコンソールへ出力する．シェルの出力と同じく変換する([qosmos/user/console.md](../user/console.md)の「出力の変換」を参照)．呼び出すたびに，ためた出力をtelnetで接続した端末へ送る．  
 
 telnetでの接続が切れても，エラーにはしない．接続が切れると，telnetで接続した端末へまだ送っていない出力と，以降の出力は失われる．  
 
@@ -160,7 +160,7 @@ if (r == TERMINATION_EXIT) {
 格納できない場合は，格納先へ何も書き込まずにエラーを返す．格納する絶対パスは255文字までのため，`syscall_number.pn`の定数`PATH_SIZE`(`256`)バイトの格納先には必ず収まる．  
 
 # カレントディレクトリの中身を1件ずつ読む
-`dir_read(index, buf, size)`は，呼んだプロセスのカレントディレクトリにあるファイルとディレクトリのうち，`index`番目のものを読む．`index`は0から数える．読んだものの名前を`size`バイトの格納先`buf`へヌル終端を付けて格納し，その種類を返す．  
+`readdir(index, buf, size)`は，呼んだプロセスのカレントディレクトリにあるファイルとディレクトリのうち，`index`番目のものを読む．`index`は0から数える．読んだものの名前を`size`バイトの格納先`buf`へヌル終端を付けて格納し，その種類を返す．  
 
 順序はディレクトリに記録された順序であり，名前順ではない．`.`・`..`は含めない．名前は表示用の名前である([qosmos/user/file.md](../user/file.md)の「名前の表示」を参照)．名前は，`syscall_number.pn`の定数`ENTRY_NAME_SIZE`(`13`)バイトの格納先には必ず収まる．それより小さい格納先に名前が収まらない場合は，エラー`-3`になる．  
 
@@ -179,16 +179,16 @@ if (r == TERMINATION_EXIT) {
 char name[ENTRY_NAME_SIZE];
 int i = 0;
 int t;
-while ((t = dir_read(i, name, ENTRY_NAME_SIZE)) > 0) {
-    console_print(name);                // 名前を出力する
+while ((t = readdir(i, name, ENTRY_NAME_SIZE)) > 0) {
+    print(name);                // 名前を出力する
     if (t == ENTRY_DIRECTORY) {
-        console_print("/");             // ディレクトリには/を付ける
+        print("/");             // ディレクトリには/を付ける
     }
-    console_print("\n");
+    print("\n");
     i++;
 }
 if (t < 0) {
-    console_print("cannot read\n");     // 途中で読めなくなった
+    print("cannot read\n");     // 途中で読めなくなった
 }
 ```
 
