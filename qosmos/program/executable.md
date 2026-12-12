@@ -80,7 +80,7 @@ Pynesisでは，`main`の`argc`・`argv`で受け取る([pynesis/language/functi
 
 始まった後は，起動した側とプロセスのカレントディレクトリは影響し合わない．プロセスは，自分のカレントディレクトリだけを`chdir`で変更できる([qosmos/program/syscall.md](syscall.md)の「カレントディレクトリを変更する」を参照)．  
 
-いずれかのプロセスのカレントディレクトリになっているディレクトリは，`rmdir`で削除できない([qosmos/user/command.md](../user/command.md)の「rmdir」を参照)．  
+シェルかいずれかのプロセスのカレントディレクトリになっているディレクトリは，組み込みコマンドの`rmdir`でも，システムコールの`rmdir`でも削除できない([qosmos/user/command.md](../user/command.md)の「rmdir」と，[qosmos/program/syscall.md](syscall.md)の「ディレクトリを削除する」を参照)．  
 
 # タイマー割り込み
 Qosmosは，タイマー割り込みで10msごとにプロセスを止め，動かせるプロセスがほかにあれば，そのプロセスへ切り替える([qosmos/kernel/switch.md](../kernel/switch.md)の「プロセスの切り替え」を参照)．止めたプロセスは，再び選ばれたときに，止めた命令から続きを実行する．止められるのはプロセスが動いている間だけで，システムコールから戻った直後に止められることもある．  
