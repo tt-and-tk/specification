@@ -145,7 +145,7 @@ if (r == TERMINATION_EXIT) {
 子は，次のように動く．  
 
 - 入力: 親がフォアグラウンドのプロセス([terms.md](../../terms.md)の「フォアグラウンドのプロセスとバックグラウンドのプロセス」を参照)であれば，子もフォアグラウンドのプロセスになる．親がバックグラウンドのプロセスであれば，子もバックグラウンドのプロセスになる  
-- シェルからの操作: シェルの`fg`では指定できず，親を指定する．`kill`で終わらせると，`spawn`は`TERMINATION_KILL`を返す([qosmos/user/command.md](../user/command.md)の「fg」「kill」を参照)  
+- シェルからの操作: シェルの`fg`では指定できない(指定し直す先は，[qosmos/user/command.md](../user/command.md)の「fg」を参照)．`kill`で終わらせると，`spawn`は`TERMINATION_KILL`を返す([qosmos/user/command.md](../user/command.md)の「fg」「kill」を参照)  
 
 ## 終わりを待たない起動
 `spawn_nowait(line)`は，子を起動すると，子の終わりを待たずに子のPID(1以上．[qosmos/user/command.md](../user/command.md)の「PID」を参照)を返す．起動できなかった場合は，エラーを返す(「エラー」を参照)．  
