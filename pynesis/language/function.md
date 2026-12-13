@@ -92,7 +92,7 @@ int fact(int n) {             // 再帰呼び出しもできる
 `main`での`return`文と，本体を閉じる`}`への到達は，プログラムの終了を表す．終了したときの動作は，出力先によって次のとおり異なる．  
 
 - ROM: その場で止まる．CPUの停止とは異なり，同じ命令を実行し続けることで止まる([pyntaxis/language/target.md](../../pyntaxis/language/target.md)の「mainの終わり方」を参照)  
-- 実行ファイル: 戻り値を終了状態として起動した側へ伝えて終わる([qosmos/program/executable.md](../../qosmos/program/executable.md)の「終了状態」を参照)．`return`文を通らずに本体を閉じる`}`へ達した場合は，起動した側へ伝わる終了状態は不定になる  
+- 実行ファイル: 戻り値を終了状態として，プロセスの終わりを待つ側へ伝えて終わる([qosmos/program/executable.md](../../qosmos/program/executable.md)の「終了状態」を参照)．`return`文を通らずに本体を閉じる`}`へ達した場合は，伝わる終了状態は不定になる  
 
 ## mainより前に行う書き込み
 次の書き込みは，出力先によらず，`main`の本体を実行する前に1回だけ行う．  
