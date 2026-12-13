@@ -90,7 +90,7 @@ Qosmosは，タイマー割り込みで10msごとにプロセスを止め，動�
 # 終了状態
 プロセスは，終了のシステムコールで終える([qosmos/program/syscall.md](syscall.md)の「プロセスの終了」を参照)．渡した値が終了状態になる．終了状態の伝わり先は，プロセスの終わりを待つ側によって次のとおりである．  
 
-- 親が待つ場合(`spawn`で起動された): 親へ返る([qosmos/program/syscall.md](syscall.md)の「終わるまで待つ起動」を参照)  
+- 親が待つ場合(`spawn`で起動された): 親へ返る([qosmos/program/syscall.md](syscall.md)の「終わりを待つ起動」を参照)  
 - シェルが待つ場合(シェルからフォアグラウンドで起動したか，`fg`で指定した): シェルの終了状態になる([qosmos/user/shell.md](../user/shell.md)の「終了状態」を参照)  
 - それ以外の場合: 受け取る側が無いため，捨てられる([qosmos/user/shell.md](../user/shell.md)の「異なる動き」と，[qosmos/program/syscall.md](syscall.md)の「終わりを待たない起動」を参照)  
 
