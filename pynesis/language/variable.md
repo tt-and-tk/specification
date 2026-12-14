@@ -17,12 +17,10 @@ void main(void) {
 }
 ```
 
-グローバル変数・ローカル変数の両方に対応する．配列は[pynesis/language/array.md](array.md)，構造体は[pynesis/language/struct.md](struct.md)，ポインタは[pynesis/language/pointer.md](pointer.md)を参照．変数をほかの名前と同じ名前にできるかどうかと，参照できる範囲(スコープ)は，[pynesis/language/scope.md](scope.md)を参照．  
+グローバル変数・ローカル変数の両方に対応する．1つの宣言で宣言できる変数は1つである．カンマで区切って複数の変数を宣言する書き方(`int a, b;`)への対応は，検討する予定である(pynesisリポジトリ issue #15)．配列は[pynesis/language/array.md](array.md)，構造体は[pynesis/language/struct.md](struct.md)，ポインタは[pynesis/language/pointer.md](pointer.md)を参照．変数をほかの名前と同じ名前にできるかどうかと，参照できる範囲(スコープ)は，[pynesis/language/scope.md](scope.md)を参照．  
 
 変数は，メモリ上に置く．const変数とハードウェア変数([pynesis/language/hardware.md](hardware.md)を参照)は例外で，メモリ上に置かない．  
 スカラー変数は，宣言した場所と型によらず1ワード(4バイト)を占める．`char`/`short`も，値をワードの下位バイトに置き，ほかの変数と1ワードを共有しない．  
-
-1つの宣言で宣言できる変数は1つである．カンマで区切って複数の変数を宣言すること(`int a, b;`)はできない．この書き方への対応は，個別に検討する予定である(pynesisリポジトリ issue #15)．  
 
 # 初期化
 宣言と同時に，初期化子で値を与えられる(`int x = 0;`)．初期化子に書けるものは，変数の種類と，ローカル変数かグローバル変数かで次のとおり決まる．const変数の初期化子は，「const変数」を参照．  
