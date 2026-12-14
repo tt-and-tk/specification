@@ -40,7 +40,7 @@ typedefで別名を付ける形は，[pynesis/language/typedef.md](typedef.md)�
 構造体名をほかの名前と同じ名前にできるかどうかと，参照できる範囲は，[pynesis/language/scope.md](scope.md)の「グローバルスコープ」を参照．  
 
 # 変数の宣言
-`struct Tag v;`(1つの変数)と`struct Tag arr[N];`(配列．要素数は定数式で書く)の両方に対応する．グローバル・ローカルのどちらでも，1つの`struct`文で宣言できる変数は1つである．スカラー型の変数と同じく，1つの宣言で宣言できる変数は1つのためである([pynesis/language/variable.md](variable.md)を参照)．  
+`struct Tag v;`(1つの変数)と`struct Tag arr[N];`(配列．要素数は定数式で書く)の両方に対応する．グローバル・ローカルのどちらでも，スカラー型の変数と同じく，1つの`struct`文で宣言できる変数は1つである([pynesis/language/variable.md](variable.md)を参照)．  
 
 # メンバの読み書き
 メンバは次の形で読み書きできる．  
