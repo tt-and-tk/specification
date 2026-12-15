@@ -23,6 +23,5 @@ language/
 ├── builtin.md      組み込み関数
 ├── asm.md          アセンブリの命令を直接書くasm文
 ├── hardware.md     ハードウェア変数
-├── limit.md        量的制限
-└── unsupported.md  未対応機能
+└── limit.md        量的制限
 ```
