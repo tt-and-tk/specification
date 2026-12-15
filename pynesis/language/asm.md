@@ -50,9 +50,7 @@ asm文は，関数の本体の中で文を書ける位置に書ける．関数�
 
 命令の行と局所ラベルの行には，`;`以降にコメントを書ける．コンパイラは，`;`より前に`:`を含む行を局所ラベルの行とみなす．アセンブラも，同じ行をラベルの行とみなす([pyntaxis/language/program.md](../../pyntaxis/language/program.md)の「ラベルの行」を参照)．各行は，前後の半角空白を除いてから出力する．このため，雛形の中で字下げを揃える必要はない．  
 
-局所ラベルの名前は，`%`で始まる部分を置き換えた後に，[pyntaxis/language/label.md](../../pyntaxis/language/label.md)の「定義」の形になるように書く．この形に合わない名前は，アセンブラがエラーにする．  
-
-コンパイラは，命令の名前と引数を検査しない．誤りは，アセンブラが検出する．各命令の書き方は，[pyntaxis/language/instruction.md](../../pyntaxis/language/instruction.md)を参照．  
+コンパイラは，命令の名前と引数，局所ラベルの名前の形を検査しない．誤りは，アセンブラが検出する．各命令の書き方は，[pyntaxis/language/instruction.md](../../pyntaxis/language/instruction.md)を参照．局所ラベルの名前は，`%`で始まる部分を置き換えた後(「置き換え」を参照)に，[pyntaxis/language/label.md](../../pyntaxis/language/label.md)の「定義」の形になるように書く．  
 
 ## 書けないもの
 次のものを雛形に書くと，コンパイルエラーになる．  
