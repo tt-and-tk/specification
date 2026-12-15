@@ -4,7 +4,7 @@ audience: Pynesisでプログラムを書く人
 ---
 
 # Pynesisの概要
-Pynesisは，C言語に似た書き方の自作プログラミング言語である．ソースファイル(`.pn`)をコンパイラでアセンブリ言語Pyntaxisへ変換し，QurgeのCPUで動かす(コンパイラの使い方は[pynesis/compiler/usage.md](../compiler/usage.md)を参照)．  
+Pynesisは，自作のプログラミング言語である．ソースファイル(`.pn`)をコンパイラでアセンブリ言語Pyntaxisへ変換し，QurgeのCPUで動かす(コンパイラの使い方は[pynesis/compiler/usage.md](../compiler/usage.md)を参照)．  
 
 ```c
 const int CAP = 4;                   // 定数
