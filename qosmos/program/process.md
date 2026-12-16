@@ -17,7 +17,10 @@ Qosmosが起動した実行ファイルをプロセスと呼ぶ([terms.md](../..
 親が終わっても，子は動き続ける．ただし，`kill`で終わらされた親の子孫は一緒に終わる(「killで終わらされた場合」を参照)．  
 
 # プロセスの状態
-プロセスは，次のどれかの状態にある．シェルの`ps`は，状態をSTATEの列に「`ps`の出力」の文字列で出力する([qosmos/user/command.md](../user/command.md)の「ps」を参照)．各プロセスの状態は，`readproc`でも読める([qosmos/program/syscall.md](syscall.md)の「プロセスの情報を1件ずつ読む」を参照)．`readproc`は，状態を表の「`readproc`の値」の定数で格納する．  
+プロセスは，次の表のどれかの状態にある．各プロセスの状態は，次の2つで調べられる．  
+
+- シェルの`ps`: STATEの列に，表の「`ps`の出力」の文字列で出力する([qosmos/user/command.md](../user/command.md)の「ps」を参照)  
+- `readproc`: 表の「`readproc`の値」の定数で格納する([qosmos/program/syscall.md](syscall.md)の「プロセスの情報を1件ずつ読む」を参照)  
 
 | 状態 | `ps`の出力 | `readproc`の値 | 内容 |
 |:-|:-|:-|:-|
