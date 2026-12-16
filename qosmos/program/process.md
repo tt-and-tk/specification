@@ -17,7 +17,7 @@ Qosmosが起動した実行ファイルをプロセスと呼ぶ([terms.md](../..
 親が終わっても，子は動き続ける．ただし，`kill`で終わらされた親の子孫は一緒に終わる(「killで終わらされた場合」を参照)．  
 
 # プロセスの状態
-プロセスは，次のどれかの状態にある．シェルの`ps`は，状態をSTATEの列に「`ps`の出力」の文字列で出力する([qosmos/user/command.md](../user/command.md)の「ps」を参照)．各プロセスの状態は，`readproc`で「`readproc`の値」の値として読める([qosmos/program/syscall.md](syscall.md)の「プロセスの情報を1件ずつ読む」を参照)．  
+プロセスは，次のどれかの状態にある．シェルの`ps`は，状態をSTATEの列に「`ps`の出力」の文字列で出力する([qosmos/user/command.md](../user/command.md)の「ps」を参照)．各プロセスの状態は，`readproc`でも読める([qosmos/program/syscall.md](syscall.md)の「プロセスの情報を1件ずつ読む」を参照)．`readproc`は，状態を表の「`readproc`の値」の定数で格納する．  
 
 | 状態 | `ps`の出力 | `readproc`の値 | 内容 |
 |:-|:-|:-|:-|
@@ -27,7 +27,7 @@ Qosmosが起動した実行ファイルをプロセスと呼ぶ([terms.md](../..
 | 一時停止中 | `stopped` | `PROCESS_STOPPED`(`4`) | バックグラウンドのプロセスが1行の入力を求めて止まった．フォアグラウンドのプロセスになると再開する(「1行の入力」を参照) |
 | ゾンビ | `zombie` | `PROCESS_ZOMBIE`(`5`) | 親が待っていない間に終わった子で，親がまだ`waitpid`で終わり方を回収していない(「ゾンビ」を参照) |
 
-「`readproc`の値」の値は，`syscall_number.pn`の列挙型`ProcessState`に定義されている．値が`0`の`PROCESS_UNUSED`は，Qosmosの内部でプロセスが無いことを表すのに使う値で，`readproc`は格納しない．  
+表の「`readproc`の値」の定数は，`syscall_number.pn`の列挙型`ProcessState`に定義されている．値が`0`の`PROCESS_UNUSED`は，Qosmosの内部でプロセスが無いことを表すのに使う値で，`readproc`は格納しない．  
 
 # 終わり方
 プロセスは，次のどれかで終わる．どの終わり方でも，終わるまでに行ったファイルの書き込みやコンソールへの出力はそのまま残る．  
