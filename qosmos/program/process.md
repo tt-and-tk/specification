@@ -4,7 +4,7 @@ audience: Qosmosの実行ファイルを作る人
 ---
 
 # プロセス
-Qosmosが起動した実行ファイルをプロセスと呼ぶ([terms.md](../../terms.md)の「プロセス」を参照)．この文書は，実行ファイルを作る人が知っておく，プロセスどうしの関係・終わり方・1行の入力を述べる．Qosmosがプロセスを扱う仕組みは，[qosmos/kernel/exec.md](../kernel/exec.md)を参照．  
+Qosmosが起動した実行ファイルをプロセスと呼ぶ([terms.md](../../terms.md)の「プロセス」を参照)．この文書は，実行ファイルを作る人が知っておく，プロセスどうしの関係・状態・終わり方・1行の入力を述べる．Qosmosがプロセスを扱う仕組みは，[qosmos/kernel/exec.md](../kernel/exec.md)を参照．  
 
 # 親と子
 プロセスが`spawn`で実行ファイルを起動すると，起動したプロセスが親，起動されたプロセスが子になる([qosmos/program/syscall.md](syscall.md)の「実行ファイルを起動する」を参照)．親は子を起動した後も動き続ける．子の終わりを待つ場合は，親が`waitpid`を呼ぶ([qosmos/program/syscall.md](syscall.md)の「子の終わりを待つ」を参照)．  
