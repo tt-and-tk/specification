@@ -185,7 +185,11 @@ if (waitpid(pid, &result, WAIT_BLOCK) == pid) {  // 子が終わるまで，こ�
 # プロセスの情報を1件ずつ読む
 `readproc(index, info)`は，プロセスのうち`index`番目のものの情報を，構造体`ProcessInfo`の格納先`info`へ書き込み，そのプロセスのPIDを返す．`index`は0から数える．  
 
-数えるのは，Qosmosが管理するすべてのプロセスである．呼んだプロセス自身と，ゾンビ([qosmos/program/process.md](process.md)の「ゾンビ」を参照)も含む．シェルはプロセスではないため含まない．  
+数えるのは，Qosmosが管理するすべてのプロセスである．  
+
+- 呼んだプロセス自身も含む．呼んだプロセス自身は，動かせる状態(`PROCESS_READY`)として読まれる  
+- ゾンビ([qosmos/program/process.md](process.md)の「ゾンビ」を参照)も含む  
+- シェルはプロセスではないため含まない  
 
 順序はQosmosがプロセスを管理する順で，シェルの`ps`が出力する行の順と一致する．PIDの順とは限らない．  
 
