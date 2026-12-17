@@ -51,7 +51,7 @@ Qosmosは，システムコールのエラーを表示しない．エラーを�
 - 1行を受け取る間のエコー  
 - バックグラウンドのプロセスが1行を受け取る機能を呼んだときの，一時停止中になったことを伝える1行(「コンソールから1行を受け取る」を参照)  
 
-機能の番号・エラーの値など，システムコールの取り決めの値は，ライブラリが取り込む`syscall_number.pn`に定数として定義されている．番号を指定して機能を呼ぶ場合は，組み込み関数`syscall`を使う([pynesis/language/builtin.md](../../pynesis/language/builtin.md)の「システムコールを呼ぶ組み込み関数」を参照)．  
+機能の番号(列挙型`SyscallNumber`)・エラーの値(列挙型`SyscallError`)など，システムコールの取り決めの値は，ライブラリが取り込む`syscall_number.pn`に定義されている．番号を指定して機能を呼ぶ場合は，組み込み関数`syscall`を使う([pynesis/language/builtin.md](../../pynesis/language/builtin.md)の「システムコールを呼ぶ組み込み関数」を参照)．  
 
 ## ライブラリのほかの関数
 `print(text)`は，ヌル終端の文字列をコンソールへ出力する．文字数は関数の中で数えるため，渡さなくてよい．  
@@ -143,7 +143,7 @@ if (waitpid(pid, &result, WAIT_BLOCK) == pid) {  // 子が終わるまで，こ�
 ```
 
 ## 待つ子と待ち方
-引数で，待つ子と待ち方を指定する．  
+引数で，待つ子と待ち方を指定する．`options`に渡す値は，`syscall_number.pn`の列挙型`WaitOption`に定義されている．  
 
 | 引数 | 値 | 意味 |
 |:-|:-|:-|
@@ -168,7 +168,7 @@ if (waitpid(pid, &result, WAIT_BLOCK) == pid) {  // 子が終わるまで，こ�
 |:-|:-|
 | `termination` | 終わり方の種類(列挙型`Termination`) |
 | `exit_status` | 終了のシステムコールで終わった場合は，子の終了状態．それ以外は`0` |
-| `exception_cause` | 例外で終わった場合は，例外の番号(1以上．[qurge/cpu/exception.md](../../qurge/cpu/exception.md)の「例外の種類」を参照)．それ以外は`EXCEPTION_NONE`(`0`) |
+| `exception_cause` | 例外の番号(列挙型`ExceptionCause`)．例外で終わった場合は1以上([qurge/cpu/exception.md](../../qurge/cpu/exception.md)の「例外の種類」を参照)，それ以外は`EXCEPTION_NONE`(`0`) |
 
 `termination`の値は，子の終わり方ごとに次のとおりである．  
 
