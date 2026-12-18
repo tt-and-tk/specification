@@ -3,7 +3,7 @@ description: PYNQ-Z2ボードとシールド・SDカード・Ethernetモジュ�
 ---
 
 # 実機の構成
-Pynthesisの実機は，PYNQ-Z2ボードに，Arduino Uno互換のピン配置を持つシールドを2枚重ねて構成する．どちらのシールドも，ボードの電源を入れている間は，Arduinoの電源ヘッダJ7から給電を受ける．この構成で実機を使う手順は，[operation.md](operation.md)を参照．  
+Pynthesisの実機は，PYNQ-Z2ボードに，Arduino Uno互換のピン配置を持つシールドを2枚重ねて構成する．ボードの電源を入れている間は，どちらのシールドもArduinoの電源ヘッダJ7から給電を受ける．この構成で実機を使う手順は，[operation.md](operation.md)を参照．  
 
 ピンの割り当ては`qurge`の制約ファイル(`mypc.srcs/constrs_1/new/top.xdc`)が持ち，「SDカードのシールド」と「Ethernetモジュールのシールド」の表にある「制約ファイルの信号名」はそのファイルでの名前である．各機器を操作するレジスタのビットの割り当ては[qurge/cpu/register.md](qurge/cpu/register.md)を参照．  
 
