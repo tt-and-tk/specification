@@ -169,7 +169,7 @@ if (waitpid(pid, &result, WAIT_BLOCK) == pid) {  // 子が終わるまで，こ�
 |:-|:-|
 | `termination` | 終わり方の種類(列挙型`Termination`) |
 | `exit_status` | 終了のシステムコールで終わった場合は，子の終了状態．それ以外は`0` |
-| `exception_cause` | 例外の番号(列挙型`ExceptionCause`)．例外で終わった場合は1以上([qurge/cpu/exception.md](../../qurge/cpu/exception.md)の「例外の種類」を参照)，それ以外は`EXCEPTION_NONE`(`0`) |
+| `exception_cause` | 例外で終わった場合は，例外の番号(1以上．[qurge/cpu/exception.md](../../qurge/cpu/exception.md)の「例外の種類」を参照)．それ以外は`EXCEPTION_NONE`(`0`) |
 
 `termination`の値は，子の終わり方ごとに次のとおりである．  
 
@@ -311,8 +311,6 @@ Qosmosは，読んだ位置を覚えない．呼ぶたびに，ディレクト�
 シェルかいずれかのプロセスのカレントディレクトリであるディレクトリと，その祖先のディレクトリも，名前を変更できる．名前を変更しても，シェルと各プロセスのカレントディレクトリは変わらない．Qosmosは，カレントディレクトリを名前ではなく開始クラスタで持つためである([qosmos/kernel/filesystem.md](../kernel/filesystem.md)の「カレントディレクトリの持ち方」を参照)．  
 
 # エラー
-エラーの値は，`syscall_number.pn`の列挙型`SyscallError`に定義されている．  
-
 | 値 | 条件 |
 |:-|:-|
 | `-1` | 未定義の番号を渡した |
