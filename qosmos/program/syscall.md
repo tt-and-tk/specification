@@ -230,7 +230,7 @@ while (readproc(i, &info) > 0) {
 Qosmosは読んだ位置を覚えず，呼ぶたびに先頭から数え直す．このため，読む合間にプロセスが起動したり削除されたりすると，読み飛ばしや重複が起こりうる．  
 
 # プロセスを終わらせる
-`kill(pid)`は，PIDが`pid`のプロセスだけを終わらせる．その子は動き続ける([qosmos/program/process.md](process.md)の「親と子」を参照)．終わらせたプロセスの親かシェルには，`kill`で終わったことが伝わる([qosmos/program/process.md](process.md)の「終わり方の伝わり方」を参照)．Qosmosがプロセスを終わらせる仕組みは，[qosmos/kernel/exec.md](../kernel/exec.md)の「killで終わらせる場合」を参照．  
+`kill(pid)`は，PIDが`pid`のプロセスだけを終わらせる．その子は動き続ける([qosmos/program/process.md](process.md)の「親と子」を参照)．`kill`で終わったことがどこへ伝わるかは，[qosmos/program/process.md](process.md)の「終わり方の伝わり方」を参照．Qosmosがプロセスを終わらせる仕組みは，[qosmos/kernel/exec.md](../kernel/exec.md)の「killで終わらせる場合」を参照．  
 
 指定したプロセスごとの動きと戻り値は，次のとおりである．  
 

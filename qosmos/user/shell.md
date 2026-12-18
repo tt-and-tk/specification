@@ -63,7 +63,7 @@ hello
 | シェルの入力との関係 | プロセスが終わるまで，シェルは入力を受け付けない | プロセスが動く間も，シェルは入力を受け付ける |
 | 出力が混ざりうる相手 | ほかのプロセスの出力 | ほかのプロセスの出力，プロンプト，打っている途中の行 |
 | 終わり方 | シェルが保持する(「終了状態」を参照) | シェルは保持しない |
-| 途中で終わらせる方法 | SRSTのボタンを押す([operation.md](../../operation.md)の「起動とやり直し」を参照) | `kill`で，指定したプロセスを終わらせる([qosmos/user/command.md](command.md)の「kill」を参照)．`reboot`を実行すると，メモリに置いたすべてのプロセスが中断される([qosmos/user/command.md](command.md)の「reboot」を参照) |
+| 途中で終わらせる方法 | SRSTのボタンを押す([operation.md](../../operation.md)の「起動とやり直し」を参照)か，ほかのプロセスがシステムコール`kill`で終わらせる([qosmos/program/syscall.md](../program/syscall.md)の「プロセスを終わらせる」を参照) | `kill`で，指定したプロセスを終わらせる([qosmos/user/command.md](command.md)の「kill」を参照)．`reboot`を実行すると，メモリに置いたすべてのプロセスが中断される([qosmos/user/command.md](command.md)の「reboot」を参照) |
 
 ## プロセスが1行の入力を求めたとき
 フォアグラウンドのプロセスとバックグラウンドのプロセス([terms.md](../../terms.md)の「フォアグラウンドのプロセスとバックグラウンドのプロセス」を参照)は，プロセスが起動した子も含めて，1行の入力を求めたときに次のように動く．  
