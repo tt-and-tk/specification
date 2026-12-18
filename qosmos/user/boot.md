@@ -50,7 +50,7 @@ Storage is not available. Turn off the power and check the card.
 - ストレージの項目: Qosmosの名前の後に`Storage is not available. Turn off the power and check the card.`を出力する．このとき，ファイルを扱うコマンドと実行ファイルは使えない  
 - ネットワークの項目: Qosmosがネットワークの設定を自動でやり直す．やり直しが成功すれば，telnetで接続できるようになる([qosmos/kernel/console.md](../kernel/console.md)の「接続の待ち受け」を参照)  
 
-ストレージの項目の失敗への対処のうち，SDカードを抜き差しするものと，SDカードのシールドの配線を確かめるものは，電源を切ってから行う．対処を終えたら，電源を入れて起動し直す([operation.md](../../operation.md)の「SDカードの差し替え」を参照)．  
+失敗への対処のうち，シールドや機器を抜き差しするものと，シールドの接続や配線を確かめるものは，電源を切ってから行う．対処を終えたら，電源を入れて起動し直す([operation.md](../../operation.md)の「シールドと機器の抜き差し」を参照)．  
 
 ## SDカードの失敗
 | 表示 | 原因 | 対処 |
@@ -74,7 +74,7 @@ Storage is not available. Turn off the power and check the card.
 ## Ethernetモジュールの失敗
 | 表示 | 原因 | 対処 |
 |:-|:-|:-|
-| `Ethernet: reset: no response` | モジュールが応答しない．モジュールが接続されていない場合を含む | モジュールのシールドの接続を確かめる([board.md](../../board.md)の「Ethernetモジュールのシールド」を参照)．Qosmosがやり直すため，接続し直せばよい |
+| `Ethernet: reset: no response` | モジュールが応答しない．モジュールが接続されていない場合を含む | モジュールのシールドの接続を確かめる([board.md](../../board.md)の「Ethernetモジュールのシールド」を参照) |
 | `Ethernet: reset: unexpected version` | 応答したモジュールがW5100Sではない | W5100Sを載せたモジュールを接続する |
 | `Ethernet: network settings: mismatch` | 書き込んだ設定を読み戻した値が異なる | Qosmosがやり直すのを待つ．直らなければ，シールドの配線を確かめる |
 
