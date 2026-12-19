@@ -299,7 +299,7 @@ fg <PID>
 reboot
 ```
 
-Qosmosを起動し直す．起動の手順と，起動し直すと変わるものは，[qosmos/kernel/boot.md](../kernel/boot.md)の「起動の手順」「rebootで起動し直す場合」を参照．起動し直す間の出力は，[qosmos/user/boot.md](boot.md)を参照．  
+Qosmosを起動し直す．メモリに置いたすべてのプロセスは中断され，シェルのカレントディレクトリはルートディレクトリに戻る．中断したプロセスについては，何も出力しない．起動の手順と，起動し直すと変わるものの詳細は，[qosmos/kernel/boot.md](../kernel/boot.md)の「起動の手順」「rebootで起動し直す場合」を参照．起動し直す間の出力は，[qosmos/user/boot.md](boot.md)を参照．  
 
 起動し直すと，途中でtelnetでの接続を閉じる．このため，ネットワークの項目の行とQosmosの名前は，UARTで接続した端末にだけ届く([qosmos/user/boot.md](boot.md)の「起動の行が届く端末」を参照)．ストレージの項目の成否は，接続し直して`status`で確かめられる．  
 
