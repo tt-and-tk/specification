@@ -7,7 +7,7 @@ audience: Qosmosの仕組みを知りたい・変えたい人
 Qosmosは，Ethernetモジュール(W5100S)を通してLANにつながる．モジュールを制御するレジスタは，[qurge/cpu/register.md](../../qurge/cpu/register.md)の`6'h26`を参照．モジュールの初期化の段階は，[qosmos/kernel/boot.md](boot.md)の「ネットワークの項目」を参照．  
 
 # 設定
-起動時に次の値を設定する．値はQosmosのソースに固定しており，変えるにはROMを作り直す．DHCPによる自動取得は行わない．  
+起動時に次の値を設定する．値はカーネルのソースに固定しており，変えるにはROMを作り直す．DHCPによる自動取得は行わない．  
 
 | 設定 | 値 |
 |:-|:-|
