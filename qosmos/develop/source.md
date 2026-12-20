@@ -28,7 +28,7 @@ QosmosはPynesisで書き，`qurge`リポジトリの`mypc.srcs/pn/`に置く．
 ROMの内容と実行ファイルは，どちらも`pn2mc.exe`で生成する．`pn2mc.exe`は`pynesis`リポジトリでビルドし([pynesis/develop/source.md](../../pynesis/develop/source.md)を参照)，そのディレクトリにPATHを通しておく．起動引数は，[pynesis/compiler/usage.md](../../pynesis/compiler/usage.md)を参照．コマンドは，`qurge`リポジトリの直下で実行する．  
 
 # ROMの生成
-ROMの内容(`mypc.srcs/sources_1/new/rom_sv.sv`)は，Qosmosのソースから生成したものを使う．カーネルの変更は，`rom_sv.sv`ではなく`.pn`に対して行う．検証などのため一時的に，Qosmosのソース以外から作ったROMの内容を置いてもよい．ただし，`.pn`から生成し直すと上書きされるため，コミットしない．  
+ROMの内容(`mypc.srcs/sources_1/new/rom_sv.sv`)は，カーネルのソースから生成したものを使う．カーネルの変更は，`rom_sv.sv`ではなく`.pn`に対して行う．検証などのため一時的に，カーネルのソース以外から作ったROMの内容を置いてもよい．ただし，`.pn`から生成し直すと上書きされるため，コミットしない．  
 
 Vivadoはこの変換を行わず，生成済みの`rom_sv.sv`を，他のHDLのソースと同じく読み込むだけである．このため，`rom_sv.sv`を生成し直したら，[qurge/develop/bitstream.md](../../qurge/develop/bitstream.md)の「ビットストリームの作成」の手順でビットストリームを作り直す．  
 
