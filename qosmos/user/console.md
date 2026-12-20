@@ -45,7 +45,7 @@ audience: Qosmosを使う人
 コマンドの実行中に入力した文字は，カーネルのシェルか，フォアグラウンドのプロセス([terms.md](../../terms.md)の「フォアグラウンドのプロセスとバックグラウンドのプロセス」を参照)が次に入力を待つときに表示される．ためておける量を超えて打つと，超えた分の文字は失われる([qosmos/kernel/console.md](../kernel/console.md)の「UARTの送受信」を参照)．  
 
 # telnetでの接続
-接続を受け付けるのは，起動を終えてプロンプトを表示した後である．ネットワークの項目が失敗していても，Qosmosがやり直すうちに接続できるようになる([qosmos/kernel/console.md](../kernel/console.md)の「接続の待ち受け」を参照)．接続中に別の相手が接続しようとしても，受け付けない．`exit`で接続を閉じると，Qosmosは次の接続を待ち受ける([qosmos/user/command.md](command.md)の「exit」を参照)．  
+接続を受け付けるのは，起動を終えてプロンプトを表示した後である．ネットワークの項目が失敗していても，Qosmosがやり直すうちに接続できるようになる([qosmos/kernel/console.md](../kernel/console.md)の「接続の待ち受け」を参照)．接続中に別の相手が接続しようとしても，受け付けない．カーネルのシェルの`exit`で接続を閉じると，Qosmosは次の接続を待ち受ける([qosmos/user/command.md](command.md)の「exit」を参照)．  
 
 コマンドの実行中に入力した文字は，カーネルのシェルか，フォアグラウンドのプロセスが次に入力を待つときに表示される．入力した文字は，打った量によらず失われない([qosmos/kernel/console.md](../kernel/console.md)の「telnetの受信」を参照)．  
 
