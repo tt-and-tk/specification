@@ -22,7 +22,7 @@ QosmosはPynesisで書き，`qurge`リポジトリの`mypc.srcs/pn/`に置く．
 | `bin/`のソース | その実行ファイル(「実行ファイルの生成」を参照) |
 | `lib/`のファイル | ROMの内容(カーネルが取り込むファイルの場合)と，そのファイルを取り込む実行ファイル |
 | `lib/syscall_number.pn`のシステムコールの取り決め(機能の番号・エラーの値など)と，実行ファイルの形式([qosmos/program/executable.md](../program/executable.md)の「形式」を参照) | ROMの内容と，SDカードに置いたすべての実行ファイル |
-| コンパイラ・アセンブラ(生成結果が変わりうる更新) | ROMの内容 |
+| コンパイラ・アセンブラ(生成結果が変わりうる更新) | ROMの内容と，SDカードに置いたすべての実行ファイル |
 
 # 生成に使うツール
 ROMの内容と実行ファイルは，どちらも`pn2mc.exe`で生成する．`pn2mc.exe`は`pynesis`リポジトリでビルドし([pynesis/develop/source.md](../../pynesis/develop/source.md)を参照)，そのディレクトリにPATHを通しておく．起動引数は，[pynesis/compiler/usage.md](../../pynesis/compiler/usage.md)を参照．コマンドは，`qurge`リポジトリの直下で実行する．  
@@ -49,4 +49,4 @@ pn2mc.exe -pn mypc.srcs/pn/qosmos.pn -pt mypc.srcs/pn/qosmos.pt -sv mypc.srcs/so
 pn2mc.exe -pn mypc.srcs/pn/bin/sh.pn -pt mypc.srcs/pn/bin/sh.pt -bin mypc.srcs/pn/bin/SH
 ```
 
-生成した実行ファイルは，SDカードの`/bin`へ置く([operation.md](../../operation.md)の「実行ファイルを置く方法」を参照)．生成した実行ファイルは，Git管理の対象としない．  
+生成した実行ファイルは，SDカードの`/bin`へ置く([operation.md](../../operation.md)の「実行ファイルを置く方法」を参照)．生成した実行ファイルは，ソースから作り直せるため，Git管理の対象としない．  
