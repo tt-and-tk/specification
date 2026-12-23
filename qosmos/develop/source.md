@@ -7,20 +7,20 @@ audience: Qosmosのソースを変更する人
 QosmosはPynesisで書き，`qurge`リポジトリの`mypc.srcs/pn/`に置く．カーネルはROMに入れ，シェル`/bin/sh`は実行ファイルとしてSDカードに置いて動かす．ソースを変更したら，変更の影響を受けるものを生成し直す(「生成し直すもの」を参照)．  
 
 # ソースの構成
-| 置き場所 | 内容 | ROMに入るか |
+| ディレクトリ | 内容 | 生成するもの |
 |:-|:-|:-|
-| `mypc.srcs/pn/`の直下 | カーネル．入口は`qosmos.pn` | 入る |
-| `bin/` | SDカードの`/bin`に置く実行ファイル．1つのファイルが1つの実行ファイルの入口になる | 入らない |
-| `lib/` | カーネルと実行ファイルのソースが取り込むファイル．システムコールを呼ぶ`syscall.pn`は，実行ファイルだけが取り込む | カーネルが取り込むものは入る |
+| `kernel/` | カーネル．入口は`qosmos.pn` | ROMの内容 |
+| `bin/` | SDカードの`/bin`に置く実行ファイル．1つのファイルが1つの実行ファイルの入口になる | ファイルごとに1つの実行ファイル |
+| `lib/` | `kernel/`と`bin/`のソースが取り込むライブラリ([qosmos/program/library.md](../program/library.md)を参照) | なし(取り込んだ側の生成物に含まれる) |
 
 # 生成し直すもの
 変更したものによって，次のものを生成し直す．  
 
 | 変更したもの | 生成し直すもの |
 |:-|:-|
-| カーネルのソース | ROMの内容(「ROMの生成」を参照) |
+| `kernel/`のソース | ROMの内容(「ROMの生成」を参照) |
 | `bin/`のソース | その実行ファイル(「実行ファイルの生成」を参照) |
-| `lib/`のファイル | ROMの内容(カーネルが取り込むファイルの場合)と，そのファイルを取り込む実行ファイル |
+| `lib/`のファイル | そのファイルを取り込むもの(ROMの内容か実行ファイル，またはその両方) |
 | `lib/syscall_number.pn`のシステムコールの取り決め(機能の番号・エラーの値など)と，実行ファイルの形式([qosmos/program/executable.md](../program/executable.md)の「形式」を参照) | ROMの内容と，SDカードに置いたすべての実行ファイル |
 | コンパイラ・アセンブラ(生成結果が変わりうる更新) | ROMの内容と，SDカードに置いたすべての実行ファイル |
 
@@ -35,7 +35,7 @@ Vivadoはこの変換を行わず，生成済みの`rom_sv.sv`を，他のHDLの
 `rom_sv.sv`は，次のコマンドで生成する．  
 
 ```
-pn2mc.exe -pn mypc.srcs/pn/qosmos.pn -pt mypc.srcs/pn/qosmos.pt -sv mypc.srcs/sources_1/new/rom_sv.sv
+pn2mc.exe -pn mypc.srcs/pn/kernel/qosmos.pn -pt mypc.srcs/pn/kernel/qosmos.pt -sv mypc.srcs/sources_1/new/rom_sv.sv
 ```
 
 `-sv`は必ず指定する．省略すると`.pt`と同じ場所へ出力され，Vivadoが読む`rom_sv.sv`が古いまま残るためである．  

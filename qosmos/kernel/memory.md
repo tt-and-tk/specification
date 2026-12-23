@@ -1,6 +1,6 @@
 ---
 description: Qosmosがメインメモリを割り振る方法と，プロセスの領域
-audience: Qosmosの仕組みを知りたい・変えたい人
+audience: カーネルの仕組みを知りたい・変えたい人
 ---
 
 # メモリの割り振り

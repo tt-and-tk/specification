@@ -1,6 +1,6 @@
 ---
 description: Qosmosが複数のプロセスを切り替えながら動かす仕組み
-audience: Qosmosの仕組みを知りたい・変えたい人
+audience: カーネルの仕組みを知りたい・変えたい人
 ---
 
 # プロセスの切り替え

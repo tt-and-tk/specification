@@ -1,6 +1,6 @@
 ---
 description: ネットワークの設定・pingへの応答・TCPの扱い
-audience: Qosmosの仕組みを知りたい・変えたい人
+audience: カーネルの仕組みを知りたい・変えたい人
 ---
 
 # ネットワーク

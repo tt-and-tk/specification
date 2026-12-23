@@ -1,6 +1,6 @@
 ---
 description: UARTの送受信，telnetの接続・送受信・オプション交渉の仕組み
-audience: Qosmosの仕組みを知りたい・変えたい人
+audience: カーネルの仕組みを知りたい・変えたい人
 ---
 
 # コンソールの仕組み

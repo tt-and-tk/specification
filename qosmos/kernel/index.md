@@ -1,9 +1,9 @@
 ---
-description: Qosmosの仕組みの文書の一覧
-audience: Qosmosの仕組みを知りたい・変えたい人
+description: カーネルの仕組みの文書の一覧
+audience: カーネルの仕組みを知りたい・変えたい人
 ---
 
-# Qosmosの仕組みの文書
+# カーネルの仕組みの文書
 ```
 kernel/
 ├── boot.md        起動のきっかけと手順，ストレージ・ネットワークの各段階

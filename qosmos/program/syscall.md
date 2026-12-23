@@ -4,7 +4,7 @@ audience: Qosmosの実行ファイルを作る人
 ---
 
 # システムコール
-プロセスは，システムコールを通してQosmosの機能を呼び出す．Pynesisでは，ライブラリ`lib/syscall.pn`(`qurge`の`mypc.srcs/pn/lib/syscall.pn`)を取り込めば，各機能を関数として呼べる．  
+プロセスは，システムコールを通してQosmosの機能を呼び出す．Pynesisでは，ライブラリ`syscall.pn`([qosmos/program/library.md](library.md)を参照)を取り込めば，各機能を関数として呼べる．  
 
 ```c
 #include "lib/syscall.pn"
@@ -63,20 +63,6 @@ Qosmosは，システムコールのエラーを表示しない．エラーを�
 - Qosmosを起動し直す間の，起動の行とQosmosの名前(「Qosmosを起動し直す」を参照)  
 
 機能の番号・エラーの値など，システムコールの取り決めの値は，ライブラリが取り込む`syscall_number.pn`に定数として定義されている．番号を指定して機能を呼ぶ場合は，組み込み関数`syscall`を使う([pynesis/language/builtin.md](../../pynesis/language/builtin.md)の「システムコールを呼ぶ組み込み関数」を参照)．  
-
-## 文字列を出力する関数
-`lib/syscall.pn`の`print(text)`は，ヌル終端の文字列をコンソールへ出力する．文字数は関数の中で数えるため，渡さなくてよい．  
-
-## ほかのライブラリ
-`lib/syscall.pn`と同じディレクトリに，システムコールを呼ばずに値を調べたり変換したりするライブラリを置く．使うものだけを取り込む．  
-
-| ファイル | 関数 | 働き |
-|:-|:-|:-|
-| `args.pn` | `extract_arg`など | 1行を半角空白で区切った引数と，行の末尾の`&`を取り出す |
-| `decimal.pn` | `format_decimal(value, text)` | 整数を，符号ありの10進数の文字列へ変換する |
-| `exception.pn` | `exception_message(cause)` | 例外の番号から，原因のメッセージを得る([qosmos/program/process.md](process.md)の「例外のエラーメッセージ」を参照) |
-
-各関数の引数と戻り値は，ソースの宣言のコメントに書いてある．  
 
 ## 機能に渡す名前
 ファイル・ディレクトリの名前を受け取る機能は，名前を呼んだプロセスのカレントディレクトリの直下のものとして扱い，パスは指定できない([qosmos/program/executable.md](executable.md)の「カレントディレクトリ」を参照)．名前は，ファイル・ディレクトリとも同じ規則に従う([qosmos/user/file.md](../user/file.md)の「名前の規則」を参照)．  
@@ -218,7 +204,7 @@ if (waitpid(pid, &result, WAIT_BLOCK) == pid) {  // 子が終わるまで，こ�
 
 - 呼んだプロセス自身も含む．呼んだプロセス自身は，動かせる状態(`PROCESS_READY`)として読まれる  
 - ゾンビ([qosmos/program/process.md](process.md)の「ゾンビ」を参照)も含む  
-- カーネルのシェルはプロセスではないため含まない．`/bin/sh`はプロセスのため含む  
+- カーネルのシェルはプロセスではないため含まない  
 
 順序はQosmosがプロセスを管理する順で，カーネルのシェルの`ps`が出力する行の順と一致する．PIDの順とは限らない．  
 
