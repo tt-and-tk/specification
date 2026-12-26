@@ -21,8 +21,8 @@ QosmosはPynesisで書き，`qurge`リポジトリの`mypc.srcs/pn/`に置く．
 | `kernel/`のソース | ROMの内容(「ROMの生成」を参照) |
 | `bin/`のソース | その実行ファイル(「実行ファイルの生成」を参照) |
 | `lib/`のファイル | `kernel/`のソースが取り込むファイルではROMの内容，`bin/`のソースが取り込むファイルではその実行ファイル．両方が取り込むファイルでは両方 |
-| `lib/syscall_number.pn`のシステムコールの取り決め(機能の番号・エラーの値など)と，実行ファイルの形式([qosmos/program/executable.md](../program/executable.md)の「形式」を参照) | ROMの内容と，SDカードに置いたすべての実行ファイル |
-| コンパイラ・アセンブラ(生成結果が変わりうる更新) | ROMの内容と，SDカードに置いたすべての実行ファイル |
+| `lib/syscall_number.pn`のシステムコールの取り決め(機能の番号・エラーの値など)と実行ファイルの形式([qosmos/program/executable.md](../program/executable.md)の「形式」を参照) | ROMの内容とSDカードに置いたすべての実行ファイル |
+| コンパイラ・アセンブラ(生成結果が変わりうる更新) | ROMの内容とSDカードに置いたすべての実行ファイル |
 
 # 生成に使うツール
 ROMの内容と実行ファイルは，どちらも`pn2mc.exe`で生成する．`pn2mc.exe`は`pynesis`リポジトリでビルドし([pynesis/develop/source.md](../../pynesis/develop/source.md)を参照)，そのディレクトリにPATHを通しておく．起動引数は，[pynesis/compiler/usage.md](../../pynesis/compiler/usage.md)を参照．コマンドは，`qurge`リポジトリの直下で実行する．  
@@ -43,7 +43,7 @@ pn2mc.exe -pn mypc.srcs/pn/kernel/qosmos.pn -pt mypc.srcs/pn/kernel/qosmos.pt -s
 生成し直した`rom_sv.sv`に差分が出たら，コミットする．`.pn`の変更によるものは，その変更と同じコミットに含める．コンパイラ・アセンブラの更新によるものは，単独でコミットする．チェックアウトした直後に変換ツールなしで合成できるよう，`rom_sv.sv`もGit管理の対象としているためである．  
 
 # 実行ファイルの生成
-`bin/`のソースは，次の例のコマンドで実行ファイルにする．例は，`/bin/sh`の実行ファイル`SH`を生成する．  
+`bin/`のソースは，次の例のコマンドで実行ファイルにする．例は`/bin/sh`の実行ファイル`SH`を生成する．  
 
 ```
 pn2mc.exe -pn mypc.srcs/pn/bin/sh.pn -pt mypc.srcs/pn/bin/sh.pt -bin mypc.srcs/pn/bin/SH

@@ -37,7 +37,7 @@ pn2mc.exe -pn hello.pn -pt hello.pt -bin HELLO
 
 Pyntaxisで書いたアセンブリは，アセンブラで実行ファイルにする([pyntaxis/assembler/usage.md](../../pyntaxis/assembler/usage.md)を参照)．アセンブリで書く場合は，「アセンブリで書く場合の取り決め」を守る．  
 
-Qosmosの機能は，システムコールで呼び出す([qosmos/program/syscall.md](syscall.md)を参照)．Pynesisで使えるライブラリと，その置き場所は，[qosmos/program/library.md](library.md)を参照．  
+Qosmosの機能は，システムコールで呼び出す([qosmos/program/syscall.md](syscall.md)を参照)．Pynesisで使えるライブラリとその置き場所は，[qosmos/program/library.md](library.md)を参照．  
 実行ファイルの名前は，拡張子を持たない8.3形式の名前にする([qosmos/user/file.md](../user/file.md)の「名前の規則」を参照)．できた実行ファイルを，SDカードの`/bin`へ置く([operation.md](../../operation.md)の「実行ファイルを置く方法」を参照)．  
 
 # 置き場所と探し方
