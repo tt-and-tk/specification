@@ -36,8 +36,8 @@ void main(void) {                    // プログラムの開始点
 # 出力先
 プログラムは，次のどちらかの形に変換する．どちらにするかはコンパイラの起動引数で指定する([pynesis/compiler/usage.md](../compiler/usage.md)を参照)．  
 
-- ROM: CPUに組み込むROMとして置き，リセット後に`main`から実行する．カーネルモードで動く([qurge/cpu/mode.md](../../qurge/cpu/mode.md)を参照)．Qosmos自身がこの形で動く  
-- 実行ファイル: Qosmosの実行ファイルとしてSDカードに置き，シェルかプロセスから起動する([qosmos/program/executable.md](../../qosmos/program/executable.md)を参照)．プロセスとしてユーザーモードで動く([qurge/cpu/mode.md](../../qurge/cpu/mode.md)を参照)  
+- ROM: CPUに組み込むROMとして置き，リセット後に`main`から実行する．カーネルモードで動く([qurge/cpu/mode.md](../../qurge/cpu/mode.md)を参照)．Qosmosのカーネルがこの形で動く  
+- 実行ファイル: Qosmosの実行ファイルとしてSDカードに置く([qosmos/program/executable.md](../../qosmos/program/executable.md)を参照)．起動すると，プロセスとしてユーザーモードで動く([qurge/cpu/mode.md](../../qurge/cpu/mode.md)を参照)  
 
 言語の仕様は出力先によらず同じであり，次の点だけが異なる．  
 
