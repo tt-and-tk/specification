@@ -4,7 +4,11 @@ audience: Qosmosの実行ファイルを作る人
 ---
 
 # ライブラリ
-実行ファイルをPynesisで書くときに使えるライブラリを，`qurge`リポジトリの`mypc.srcs/pn/lib/`に置く．使うファイルだけを，`#include`で取り込む([pynesis/language/preprocessor.md](../../pynesis/language/preprocessor.md)の「#include」を参照)．パスは，取り込む側のソースの置き場所に合わせる．  
+Qosmosは，Pynesisで実行ファイルを作る人が使えるライブラリを提供している．ライブラリは，`qurge`リポジトリの`mypc.srcs/pn/lib/`にある．  
+
+実行ファイルを作る人は，使うライブラリのファイルを，自分のソースに`#include`を書いて取り込む([pynesis/language/preprocessor.md](../../pynesis/language/preprocessor.md)の「#include」を参照)．`#include`には，自分のソースから見たライブラリのファイルのパスを書く．  
+
+取り込んだ関数は，自分のソースに書いた関数と同じく，実行ファイルの一部になる．このため，どの実行ファイルからも，システムコールを呼ばない関数を含めて使える．  
 
 ```c
 #include "lib/decimal.pn"
