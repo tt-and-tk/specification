@@ -21,8 +21,8 @@ QosmosはPynesisで書き，`qurge`リポジトリの`mypc.srcs/pn/`に置く．
 | `kernel/`のソース | ROMの内容(「ROMの生成」を参照) |
 | `bin/`のソース | その実行ファイル(「実行ファイルの生成」を参照) |
 | `lib/`のファイル | `kernel/`のソースが取り込むファイルではROMの内容，`bin/`のソースが取り込むファイルではその実行ファイル．両方が取り込むファイルでは両方 |
-| `lib/syscall_number.pn`のシステムコールの取り決め(機能の番号・エラーの値など)と実行ファイルの形式([qosmos/program/executable.md](../program/executable.md)の「形式」を参照) | ROMの内容とSDカードに置いたすべての実行ファイル |
-| コンパイラ・アセンブラ(生成結果が変わりうる更新) | ROMの内容とSDカードに置いたすべての実行ファイル |
+| 実行ファイルの形式([qosmos/program/executable.md](../program/executable.md)の「形式」を参照)と，`lib/syscall_number.pn`のシステムコールの取り決め(機能の番号・エラーの値など) | SDカードに置いたすべての実行ファイルと，ROMの内容 |
+| コンパイラ・アセンブラ(生成結果が変わりうる更新) | SDカードに置いたすべての実行ファイルと，ROMの内容 |
 
 # 生成に使うツール
 ROMの内容と実行ファイルは，どちらも`pn2mc.exe`で生成する．`pn2mc.exe`は`pynesis`リポジトリでビルドし([pynesis/develop/source.md](../../pynesis/develop/source.md)を参照)，そのディレクトリにPATHを通しておく．起動引数は，[pynesis/compiler/usage.md](../../pynesis/compiler/usage.md)を参照．コマンドは，`qurge`リポジトリの直下で実行する．  

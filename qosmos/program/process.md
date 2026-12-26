@@ -69,7 +69,7 @@ Pynesisでは，`main`の戻り値が終了状態になる．`main`が`return`�
 プロセスが例外で終わったときにエラーメッセージを出力する側は，親の有無によって次のように決まる．  
 
 - 親を持たない: プロセスが終わったときにカーネルが1行出力する  
-- 親を持つ: カーネルは出力しない．出力するかどうかといつ出力するかは親が決める．親は，`waitpid`で受け取った例外の番号から原因のメッセージをライブラリの`exception_message`で得られる([qosmos/program/library.md](library.md)を参照)．親が`/bin/sh`の場合は，[qosmos/user/shell.md](../user/shell.md)の「例外のエラーメッセージ」を参照  
+- 親を持つ: カーネルは出力しない．出力の有無と時点は親が決める．親は，`waitpid`で受け取った例外の番号から原因のメッセージをライブラリの`exception_message`で得られる([qosmos/program/library.md](library.md)を参照)．親が`/bin/sh`の場合は，[qosmos/user/shell.md](../user/shell.md)の「例外のエラーメッセージ」を参照  
 
 エラーメッセージの形は，次のとおりである．  
 
