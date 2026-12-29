@@ -122,7 +122,7 @@ hello
 
 | コマンドの種類 | エラーになった後に残るもの |
 |:-|:-|
-| 組み込みコマンド | 原則として何も残らない．途中まで行った処理が残るコマンドもあり，各コマンドの節に書いてある([qosmos/user/command.md](command.md)を参照) |
+| 組み込みコマンド | 原則として何も残らない．途中まで行った処理が残るコマンドもある([qosmos/user/command.md](command.md)の「途中で失敗した場合」と各コマンドの節を参照) |
 | 実行ファイルを実行できなかったコマンド([qosmos/program/executable.md](../program/executable.md)の「実行できない場合」を参照) | 何も残らない |
 | プロセスが例外か`kill`で終わったコマンド([qosmos/program/process.md](../program/process.md)の「終わり方」を参照) | プロセスが終わるまでに行った処理(ファイルの書き込みや出力)が残る |
 
