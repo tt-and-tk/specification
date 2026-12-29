@@ -8,5 +8,5 @@ Qosmosのソースは，`qurge`リポジトリの`mypc.srcs/pn/`に置く．
 
 ```
 develop/
-└── source.md  ソースの構成と，ROMの生成
+└── source.md  ソースの構成と，ROMと実行ファイルの生成
 ```

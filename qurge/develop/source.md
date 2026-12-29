@@ -23,7 +23,7 @@ mypc.srcs/
 ├── sim_1/             テストベンチ(new/)と，それをコンパイル・実行するスクリプト
 │                      使い方: qurge/develop/simulation.md
 └── sources_1/new/     CPUのHDLのソース(主な作業対象)
-                       ROMの内容(rom_sv.sv)は手で編集せず，Qosmosのソースから生成する
+                       ROMの内容(rom_sv.sv)は手で編集せず，カーネルのソースから生成する
                        生成の仕方: qosmos/develop/source.mdの「ROMの生成」
 ```
 
